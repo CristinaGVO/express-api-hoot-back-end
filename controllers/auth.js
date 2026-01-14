@@ -6,6 +6,8 @@ const jwt = require('jsonwebtoken');
 const User = require("../models/user")
 
 const saltRounds = 12;
+
+
 router.post('/sign-up',async (req, res) => {
   try{
     const userInDatabase = await User.findOne({username:req.body.username})
@@ -55,6 +57,10 @@ router.post('/sign-in', async (req, res) => {
     res.status(200).json({ message: 'Signing in!' });
   } catch (err) {
     res.status(500).json({ err: err.message });
+    // controllers/auth.js
+
+res.status(201).json({ token });
+
   }
 });
 
