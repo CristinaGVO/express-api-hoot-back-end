@@ -11,7 +11,6 @@ const commentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-
 const hootSchema = new mongoose.Schema(
   {
     title: {
@@ -32,6 +31,7 @@ const hootSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
 
 
 const Hoot = mongoose.model('Hoot', hootSchema);
