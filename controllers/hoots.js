@@ -20,6 +20,17 @@ router.get('/:hootId', verifyToken, async (req, res) => {
   }
 });
 
+// GET /hoots
+router.get('/', verifyToken, async (req, res) => {
+    try {
+        const hoots = await Hoot.find({})
+            .populate('author')
+            .sort({ createdAt: 'desc' })
+        res.status(200).json(hoots)
+    } catch (err) {
+        res.status(500).json({ err: err.message })
+    }
+})
 
 //update 
 router.put("/:hootId", verifyToken, async (req, res) => {
@@ -111,6 +122,29 @@ router.put("/:hootId/comments/:commentId", verifyToken, async (req, res) => {
 
 
 //elimiar comemtario
+
+router.delete("/:hootId/comments/:commentId", verifyToken, async (req, res) => {
+  try {
+    const hoot = await Hoot.findById(req.params.hootId);
+    const comment = hoot.comments.id(req.params.commentId);
+
+    // ensures the current user is the author of the comment
+    if (comment.author.toString() !== req.user._id) {
+      return res
+        .status(403)
+        .json({ message: "You are not authorized to edit this comment" });
+    }
+
+    hoot.comments.remove({ _id: req.params.commentId });
+    await hoot.save();
+    res.status(200).json({ message: "Comment deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ err: err.message });
+  }
+});
+
+
+//delete comments
 
 router.delete("/:hootId/comments/:commentId", verifyToken, async (req, res) => {
   try {
