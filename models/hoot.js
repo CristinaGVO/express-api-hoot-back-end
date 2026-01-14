@@ -34,6 +34,6 @@ const hootSchema = new mongoose.Schema(
 );
 
 
-module.exports = mongoose.model('Hoot', hootSchema);
+const Hoot = mongoose.model('Hoot', hootSchema);
 module.exports = Hoot;
 
